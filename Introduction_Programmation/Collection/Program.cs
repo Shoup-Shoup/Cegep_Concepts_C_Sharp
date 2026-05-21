@@ -250,6 +250,15 @@ namespace Collection
             var item = history.Peek(); //show wich one that will show up first without removing it
 
 
+
+            //Dictionary: 
+
+            var table = new Dictionary<string, int>();
+
+            table.Add("one", 1);
+            table.Add("two", 2);
+
+
         }
 
         class Subscriber
