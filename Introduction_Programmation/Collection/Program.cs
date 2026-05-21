@@ -207,6 +207,15 @@ namespace Collection
             {
                 Console.WriteLine($"{nomEtudiants[i]} a obtenu {noteEtudiants[i]} %");
             }
+
+
+
+
+
+
+            //Queue, pile and doictionnary
+
+
         }
     }
 }

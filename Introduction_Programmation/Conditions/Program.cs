@@ -167,6 +167,68 @@ namespace Conditions
                     }
                     break;
             }
+
+
+
+
+
+
+            //Try catch and exceptions
+            /* exceptions: erros that occur during execution
+             * 
+             * try:  try some code that is considered dangerous
+             * catch: catches and handles exceptions when they occur
+             * finally: always executes regardless if exception is caught or not
+             */
+
+            int x;
+            int y;
+            double result;
+
+            Console.Write("Enter number 1: ");
+            x = Convert.ToInt32(Console.ReadLine());
+
+            Console.Write("Enter number 2: ");
+            y = Convert.ToInt32(Console.ReadLine());
+
+            result = x / y;
+
+            Console.WriteLine("result: " + result);
+
+            //if i type something that isnt a number, the code isnt gonna work anymore so its dangerous code
+
+            //we will then surround any code considered dangerous by the try thingy an add a catch block after
+            try
+            {
+                Console.Write("Enter number 1: ");
+                x = Convert.ToInt32(Console.ReadLine());
+
+                Console.Write("Enter number 2: ");
+                y = Convert.ToInt32(Console.ReadLine());
+
+                result = x / y;
+
+                Console.WriteLine("result: " + result);
+            }
+            catch (FormatException e) //will only catch format exceptions here, so if devided by 0, the code will also stop                      
+            {
+                //instead of the program being interpted, it will execute this code
+                Console.WriteLine("Enter only numbers uwu");
+            }
+            catch(DivideByZeroException e) 
+            {
+                Console.WriteLine("cannot devide by zero bitch");
+            }
+            catch(Exception e)//preferable to add a ctach blok for every possible problem, so this isnt good practice
+            {
+                Console.WriteLine("something went wrong....");
+            }
+            finally //anything we like to after the try catch block regardless of if there is an exception or not like reset something or closing a file
+            {
+                Console.WriteLine("thx for visiting");
+            }
+
+
         }
     }
 }
