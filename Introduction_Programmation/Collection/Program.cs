@@ -213,9 +213,50 @@ namespace Collection
 
 
 
-            //Queue, pile and doictionnary
+            //Queue, stack and dictionnary
+
+            //queues (file): first in, first out
+            //use when u need predictable order and fairness
+
+            var waitlist = new Queue<Subscriber>();
+            waitlist.Enqueue(new Subscriber() { FirstName = "Ada" }); //enqueue is to add things to the queue
+            waitlist.Enqueue(new Subscriber() { FirstName = "Mary" }); 
+            waitlist.Enqueue(new Subscriber() { FirstName = "Feli" }); 
+            waitlist.Enqueue(new Subscriber() { FirstName = "Jubi" });
+
+            Console.WriteLine(waitlist.Peek().FirstName); //peek says whats next on the line
+
+            while(waitlist.Count > 0 ) 
+            {
+                var nextUp = waitlist.Dequeue();//dequeue removes the first one first the list, it doesnt just return it
+                Console.WriteLine("Now serving " + nextUp.FirstName); //first one in was ada so first to enqueue is ada
+            }
+
+            //if u call dequeue or peek when the queue is empty, it will throw an invalid operation exception, so we could use tryPeek and tryEnqueue, but i dont think i have access to that
+            //ex: if (waitlist.TryDequeue(out var served))...
 
 
+            //Stack (pile): last in, first out
+
+            var history = new Stack<string>();
+            history.Push("/home"); //push is to add to the stack
+            history.Push("/Product");
+            history.Push("/cart");
+
+            var lastIn = history.Pop();//pop is last one in is cart so first to pop up is cart, pop also removes the item
+
+            Console.WriteLine(lastIn);
+
+            var item = history.Peek(); //show wich one that will show up first without removing it
+
+
+        }
+
+        class Subscriber
+        {
+            public string FirstName { get; set; } = "Ur name";
+            public string LastName { get; set; } = "Something";
+            public bool LikedVideo { get; set; } = true;
         }
     }
 }
