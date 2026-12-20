@@ -46,9 +46,6 @@ namespace ProjetSimulation_Physique.Classes
 
             double diametre = 0;
 
-            //La somme des Force circulaire = masse * accélération circulaire
-            //Les forces circulaire = La force magnétique
-            //Force magnétique = q * v * B * sin 90
             //Le champ magnétique est entrant , donc Fm est perpendiculaire a v
             //en fesant de l'algèbre, on peut trouvé que a_c = (q * B)/m
             //ensuite on prend a_c et v_x et v_y pour toruver a_y et a_x

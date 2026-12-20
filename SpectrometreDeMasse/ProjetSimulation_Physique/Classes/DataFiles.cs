@@ -11,7 +11,7 @@ namespace ProjetSimulation_Physique.Classes
         //À CHANGER Chemin (Path) où le fichier sera sauvegardé (par défaut : le Bureau)
         public static string Dossier = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
-        private const string Separateur = ";"; //Excel (français) sépare les colonnes avec le point-virgule
+        private const string Separateur = ","; //Excel (français) sépare les colonnes avec le point-virgule
 
         /// <summary>
         /// Exporte la dernière simulation dans un fichier .csv (ouvrable avec Excel) nommé selon
