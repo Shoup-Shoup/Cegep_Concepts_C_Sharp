@@ -1,0 +1,48 @@
+﻿<Window x:Class="ProjetSimulation_Physique.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ProjetSimulation_Physique"
+        mc:Ignorable="d"
+            Title="MainWindow" Height="600" Width="850" Style="{StaticResource StyleFenetre}">
+    <StackPanel>
+        <TextBlock Text="Projet Simulation" Style="{StaticResource Titre}"/>
+        <TextBlock Text="- Spectromètre de masse -" Style="{StaticResource SousTitre}"/>
+
+        <TextBlock Text="Type de Particule :" Margin="20,0,10,5"/>
+        <ComboBox x:Name="cBox_TypeParticule" Margin="20,0,20,20"/>
+
+        <Grid Height="300">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+
+            <Image Grid.Column="1" Source="/Images/Screenshot 2026-12-20 154525.png" />
+
+            <StackPanel x:Name="stk_Details" Grid.Column="0" DataContext="{Binding SelectedItem, ElementName=cBox_TypeParticule}" >
+
+                <TextBlock  Text="Incrémentation de temps :" Margin="15,5,10,5"/>
+                <TextBox x:Name="tBox_IncrementationTemps" Margin="15,0,10,0"/>
+
+                <TextBlock Text="Champ magnétique (en T) :" Margin="15,10,10,5"/>
+                <TextBlock Text="{Binding Source={x:Static local:App.Spectro1}, Path=ChampMagnetique, Mode=OneWay}" x:Name="tBox_ChampMagnetique" Margin="15,0,10,0"/>
+
+                <TextBlock Text="Charge (en C) :" Margin="15,10,10,5"/>
+                <TextBox Text="{Binding Charge, UpdateSourceTrigger=PropertyChanged}" IsEnabled="False" Margin="15,0,10,0"/>
+
+
+                <TextBlock Text="Vitesse (en m/s) :" Margin="15,10,10,5"/>
+                <TextBox Text="{Binding VitesseDepart, UpdateSourceTrigger=PropertyChanged}" IsEnabled="False" Margin="15,0,10,0"/>
+
+                <TextBlock Text="Masse (en Kg) :" Margin="15,10,10,5"/>
+                <TextBox Text="{Binding Masse, UpdateSourceTrigger=PropertyChanged}" IsEnabled="False" Margin="15,0,10,0"/>
+
+            </StackPanel>
+        </Grid>
+
+        <Button x:Name="btn_simuler" Content="Simuler" Margin="10"/>
+
+    </StackPanel>
+</Window>

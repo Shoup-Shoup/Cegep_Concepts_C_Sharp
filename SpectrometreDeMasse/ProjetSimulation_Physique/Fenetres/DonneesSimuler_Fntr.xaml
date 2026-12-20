@@ -1,0 +1,38 @@
+﻿<Window x:Class="ProjetSimulation_Physique.Fenetres.DonneesSimuler_Fntr"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ProjetSimulation_Physique.Fenetres"
+        mc:Ignorable="d"
+        Title="DonneesSimuler_Fntr" Height="350" Width="500" Style="{StaticResource StyleFenetre}">
+    <StackPanel>
+        <Grid Height="250">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="1.5*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Rayon simulé (en m) :" Margin="15,10,10,5"/>
+                <TextBlock Text="Rayon théorique (en m) :" Margin="15,10,10,5"/>
+                <TextBlock Text="Pourcventage écart (en %) :" Margin="15,10,10,50"/>
+
+                <TextBlock Text="Temps de calcul (en ms) :" Margin="15,10,10,5"/>
+                <TextBlock Text="Nombre de pas de temps :" Margin="15,10,10,5"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBox Text="{Binding Particule.RayonSimule, StringFormat=E4, Mode=OneWay}" IsEnabled="False" Margin="10,10,10,5"/>
+                <TextBox Text="{Binding Particule.RayonTheorique, StringFormat=E4, Mode=OneWay}" IsEnabled="False" Margin="10,10,10,5"/>
+                <TextBox Text="{Binding Particule.PourcentageEcartRayon, StringFormat=F3, Mode=OneWay}" IsEnabled="False" Margin="10,10,10,45"/>
+
+                <TextBox Text="{Binding TempsCalcul, StringFormat=F3, Mode=OneWay}" IsEnabled="False" Margin="10,10,10,5"/>
+                <TextBox Text="{Binding NombrePas, Mode=OneWay}" IsEnabled="False" Margin="10,10,10,5"/>
+            </StackPanel>
+        </Grid>
+        
+        <Button x:Name="btn_exporter" Content="Exporter vers fichier" />
+    </StackPanel>
+    
+</Window>
