@@ -33,7 +33,7 @@
                 <TextBox Text="{Binding Charge, UpdateSourceTrigger=PropertyChanged}" IsEnabled="False" Margin="15,0,10,0"/>
 
 
-                <TextBlock Text="Vitesse (en m/s) :" Margin="15,10,10,5"/>
+                <TextBlock Text="Vitesse initiale (en m/s) :" Margin="15,10,10,5"/>
                 <TextBox Text="{Binding VitesseDepart, UpdateSourceTrigger=PropertyChanged}" IsEnabled="False" Margin="15,0,10,0"/>
 
                 <TextBlock Text="Masse (en Kg) :" Margin="15,10,10,5"/>

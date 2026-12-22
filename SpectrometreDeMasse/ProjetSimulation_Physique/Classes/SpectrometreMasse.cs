@@ -46,11 +46,7 @@ namespace ProjetSimulation_Physique.Classes
 
             double diametre = 0;
 
-            //Le champ magnétique est entrant , donc Fm est perpendiculaire a v
-            //en fesant de l'algèbre, on peut trouvé que a_c = (q * B)/m
-            //ensuite on prend a_c et v_x et v_y pour toruver a_y et a_x
-            double a_c = Particule.Charge * ChampMagnetique / Particule.Masse;
-
+            double k = Particule.Charge * ChampMagnetique / Particule.Masse;
 
             //on veut observer y quand x est revenue a 0 pour obtenir le diametre
             while (NombrePas < MaxPas)
@@ -59,8 +55,8 @@ namespace ProjetSimulation_Physique.Classes
                 double yAvant = Particule.PositionY;
 
                 // Accélération avec la vitesse actuelle
-                double ax = -a_c * Particule.VitesseY;
-                double ay = a_c * Particule.VitesseX;
+                double ax = -k * Particule.VitesseY;
+                double ay = k * Particule.VitesseX;
 
                 // Euler : position puis vitesse
                 Particule.PositionX += Particule.VitesseX * IncrémentationTemps;
